@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pebbletone - Share Your Music</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .music-card { transition: all 0.3s ease; }
+        .music-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-white flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12c0-1.594-.471-3.076-1.343-4.243a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 12a5.983 5.983 0 01-.757 2.829 1 1 0 11-1.415-1.414A3.987 3.987 0 0013 12a3.987 3.987 0 00-.172-1.415 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        Pebbletone
+                    </h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showPage('home')" class="nav-btn text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</button>
+                        <button onclick="showPage('songs')" class="nav-btn text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-sm font-medium transition-colors">Songs</button>
+                        <button onclick="showPage('lyrics')" class="nav-btn text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-sm font-medium transition-colors">Lyrics</button>
+                        <button onclick="showPage('about')" class="nav-btn text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-sm font-medium transition-colors">About</button>
+                        <button onclick="showPage('login')" class="bg-white text-purple-600 hover:bg-gray-100 px-4 py-2 rounded-md text-sm font-medium transition-colors">Login</button>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-md">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-20">
+                <button onclick="showPage('home')" class="nav-btn block text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-base font-medium w-full text-left">Home</button>
+                <button onclick="showPage('songs')" class="nav-btn block text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-base font-medium w-full text-left">Songs</button>
+                <button onclick="showPage('lyrics')" class="nav-btn block text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-base font-medium w-full text-left">Lyrics</button>
+                <button onclick="showPage('about')" class="nav-btn block text-white hover:bg-white hover:bg-opacity-20 px-3 py-2 rounded-md text-base font-medium w-full text-left">About</button>
+                <button onclick="showPage('login')" class="block bg-white text-purple-600 hover:bg-gray-100 px-3 py-2 rounded-md text-base font-medium w-full text-left">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <!-- Hero Section -->
+        <div class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-bold mb-6">Share Your Music with the World</h2>
+                <p class="text-xl mb-8 opacity-90">Upload, organize, and share your original songs and lyrics on Pebbletone</p>
+                <button onclick="showPage('songs')" class="bg-white text-purple-600 hover:bg-gray-100 px-8 py-3 rounded-lg text-lg font-semibold transition-colors">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-bold text-center text-gray-900 mb-12">Why Choose Pebbletone?</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-6">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-12 h-12 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Easy Upload</h4>
+                        <p class="text-gray-600">Upload your music files quickly and organize them with custom tags and descriptions</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-12 h-12 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Lyrics Management</h4>
+                        <p class="text-gray-600">Store and organize all your song lyrics in one place with our intuitive editor</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="flex justify-center mb-4">
+                            <svg class="w-12 h-12 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">Share Globally</h4>
+                        <p class="text-gray-600">Share your music with friends, fans, and the world through custom links</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Songs Page -->
+    <div id="songs-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">My Songs</h2>
+                <button onclick="showUploadModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">Upload New Song</button>
+            </div>
+
+            <!-- Upload Form -->
+            <div id="upload-form" class="bg-white rounded-lg shadow-md p-6 mb-8 hidden">
+                <h3 class="text-xl font-semibold mb-4">Upload New Song</h3>
+                <form onsubmit="uploadSong(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Song Title</label>
+                        <input type="text" id="song-title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Artist Name</label>
+                        <input type="text" id="artist-name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Music File</label>
+                        <input type="file" id="music-file" accept="audio/*" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea id="song-description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-md font-medium transition-colors">Upload Song</button>
+                        <button type="button" onclick="hideUploadModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-6 py-2 rounded-md font-medium transition-colors">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Songs Grid -->
+            <div id="songs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Sample songs will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lyrics Page -->
+    <div id="lyrics-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">My Lyrics</h2>
+                <button onclick="showLyricsModal()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">Add New Lyrics</button>
+            </div>
+
+            <!-- Lyrics Form -->
+            <div id="lyrics-form" class="bg-white rounded-lg shadow-md p-6 mb-8 hidden">
+                <h3 class="text-xl font-semibold mb-4">Add New Lyrics</h3>
+                <form onsubmit="addLyrics(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Song Title</label>
+                        <input type="text" id="lyrics-title" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Lyrics</label>
+                        <textarea id="lyrics-content" rows="10" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your song lyrics here..."></textarea>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-md font-medium transition-colors">Save Lyrics</button>
+                        <button type="button" onclick="hideLyricsModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-6 py-2 rounded-md font-medium transition-colors">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lyrics List -->
+            <div id="lyrics-list" class="space-y-4">
+                <!-- Sample lyrics will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">About Pebbletone</h2>
+                <div class="prose prose-lg text-gray-600">
+                    <p class="mb-6">Pebbletone is a platform designed for musicians, songwriters, and music enthusiasts who want to share their creative work with the world. Whether you're a bedroom producer, an aspiring songwriter, or an established artist, Pebbletone provides the tools you need to organize and share your music.</p>
+                    
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Our Mission</h3>
+                    <p class="mb-6">We believe that every piece of music deserves to be heard. Our mission is to provide a simple, beautiful platform where artists can upload their songs, organize their lyrics, and share their creativity with others.</p>
+                    
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Features</h3>
+                    <ul class="list-disc list-inside mb-6 space-y-2">
+                        <li>Easy music file uploads with metadata support</li>
+                        <li>Lyrics management and organization</li>
+                        <li>Beautiful, responsive design that works on all devices</li>
+                        <li>Secure file storage and sharing</li>
+                        <li>User-friendly interface designed for musicians</li>
+                    </ul>
+                    
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Get Started</h3>
+                    <p>Ready to share your music? Create an account and start uploading your songs today. Join the Pebbletone community and let your music be discovered!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900">Welcome Back</h2>
+                        <p class="mt-2 text-gray-600">Sign in to your Pebbletone account</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex space-x-4">
+                            <button onclick="showLoginForm()" id="login-tab" class="flex-1 py-2 px-4 text-center font-medium rounded-md bg-purple-600 text-white">Sign In</button>
+                            <button onclick="showSignupForm()" id="signup-tab" class="flex-1 py-2 px-4 text-center font-medium rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors">Sign Up</button>
+                        </div>
+                        
+                        <!-- Login Form -->
+                        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-md font-medium transition-colors">Sign In</button>
+                        </form>
+                        
+                        <!-- Signup Form -->
+                        <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-4 hidden">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                                <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+                            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-md font-medium transition-colors">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">
+                        <svg class="inline-block w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12c0-1.594-.471-3.076-1.343-4.243a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 12a5.983 5.983 0 01-.757 2.829 1 1 0 11-1.415-1.414A3.987 3.987 0 0013 12a3.987 3.987 0 00-.172-1.415 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        Pebbletone
+                    </h3>
+                    <p class="text-gray-300 mb-4">The ultimate platform for musicians to upload, organize, and share their music with the world. Join thousands of artists already using Pebbletone.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419-.0002 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1568 2.4189Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Upload Music</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Manage Lyrics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Share Songs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Analytics</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Pebbletone. All rights reserved. Made with love for musicians worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Update nav button states
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'bg-opacity-20');
+            });
+            
+            // Hide mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Songs functionality
+        let songs = [];
+        let lyrics = [];
+
+        function showUploadModal() {
+            document.getElementById('upload-form').classList.remove('hidden');
+        }
+
+        function hideUploadModal() {
+            document.getElementById('upload-form').classList.add('hidden');
+            document.getElementById('upload-form').querySelector('form').reset();
+        }
+
+        function uploadSong(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('song-title').value;
+            const artist = document.getElementById('artist-name').value;
+            const file = document.getElementById('music-file').files[0];
+            const description = document.getElementById('song-description').value;
+            
+            if (file) {
+                const song = {
+                    id: Date.now(),
+                    title: title,
+                    artist: artist,
+                    fileName: file.name,
+                    description: description,
+                    uploadDate: new Date().toLocaleDateString()
+                };
+                
+                songs.push(song);
+                renderSongs();
+                hideUploadModal();
+                
+                // Show success message
+                alert('Song uploaded successfully!');
+            }
+        }
+
+        function renderSongs() {
+            const grid = document.getElementById('songs-grid');
+            grid.innerHTML = songs.map(song => `
+                <div class="music-card bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-purple-600">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12c0-1.594-.471-3.076-1.343-4.243a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 12a5.983 5.983 0 01-.757 2.829 1 1 0 11-1.415-1.414A3.987 3.987 0 0013 12a3.987 3.987 0 00-.172-1.415 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <button onclick="deleteSong(${song.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">${song.title}</h3>
+                    <p class="text-gray-600 mb-2">by ${song.artist}</p>
+                    <p class="text-sm text-gray-500 mb-3">${song.fileName}</p>
+                    ${song.description ? `<p class="text-sm text-gray-600 mb-3">${song.description}</p>` : ''}
+                    <p class="text-xs text-gray-400">Uploaded: ${song.uploadDate}</p>
+                    <div class="mt-4 flex space-x-2">
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm transition-colors">Share</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded text-sm transition-colors">Edit</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteSong(id) {
+            if (confirm('Are you sure you want to delete this song?')) {
+                songs = songs.filter(song => song.id !== id);
+                renderSongs();
+            }
+        }
+
+        // Lyrics functionality
+        function showLyricsModal() {
+            document.getElementById('lyrics-form').classList.remove('hidden');
+        }
+
+        function hideLyricsModal() {
+            document.getElementById('lyrics-form').classList.add('hidden');
+            document.getElementById('lyrics-form').querySelector('form').reset();
+        }
+
+        function addLyrics(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('lyrics-title').value;
+            const content = document.getElementById('lyrics-content').value;
+            
+            const lyric = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                createdDate: new Date().toLocaleDateString()
+            };
+            
+            lyrics.push(lyric);
+            renderLyrics();
+            hideLyricsModal();
+            
+            alert('Lyrics saved successfully!');
+        }
+
+        function renderLyrics() {
+            const list = document.getElementById('lyrics-list');
+            list.innerHTML = lyrics.map(lyric => `
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-semibold text-gray-900">${lyric.title}</h3>
+                        <button onclick="deleteLyrics(${lyric.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="text-gray-700 whitespace-pre-line mb-4">${lyric.content}</div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-xs text-gray-400">Created: ${lyric.createdDate}</p>
+                        <div class="space-x-2">
+                            <button class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm transition-colors">Share</button>
+                            <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded text-sm transition-colors">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteLyrics(id) {
+            if (confirm('Are you sure you want to delete these lyrics?')) {
+                lyrics = lyrics.filter(lyric => lyric.id !== id);
+                renderLyrics();
+            }
+        }
+
+        // Login functionality
+        function showLoginForm() {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('login-tab').classList.add('bg-purple-600', 'text-white');
+            document.getElementById('login-tab').classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById('signup-tab').classList.remove('bg-purple-600', 'text-white');
+            document.getElementById('signup-tab').classList.add('bg-gray-200', 'text-gray-700');
+        }
+
+        function showSignupForm() {
+            document.getElementById('signup-form').classList.remove('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('signup-tab').classList.add('bg-purple-600', 'text-white');
+            document.getElementById('signup-tab').classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById('login-tab').classList.remove('bg-purple-600', 'text-white');
+            document.getElementById('login-tab').classList.add('bg-gray-200', 'text-gray-700');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Demo: Login functionality would connect to a backend service. For now, this is a frontend prototype.');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            alert('Demo: Signup functionality would connect to a backend service. For now, this is a frontend prototype.');
+        }
+
+        // Initialize with some sample data
+        function initializeSampleData() {
+            songs.push({
+                id: 1,
+                title: "Midnight Dreams",
+                artist: "Sample Artist",
+                fileName: "midnight_dreams.mp3",
+                description: "A dreamy ambient track perfect for late night listening",
+                uploadDate: "2024-01-15"
+            });
+
+            lyrics.push({
+                id: 1,
+                title: "Midnight Dreams",
+                content: "Under the starlit sky so bright\nDreams take flight in the dead of night\nWhispers of hope fill the air\nMagic moments everywhere\n\nChorus:\nMidnight dreams, they call to me\nIn the silence, I am free\nEvery shadow tells a story\nOf tomorrow's hidden glory",
+                createdDate: "2024-01-15"
+            });
+
+            renderSongs();
+            renderLyrics();
+        }
+
+        // Initialize the app
+        initializeSampleData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98442f4fb77a4720',t:'MTc1ODczNjg2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
